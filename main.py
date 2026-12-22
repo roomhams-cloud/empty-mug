@@ -31,6 +31,10 @@ def main() -> None:
     # Output directory: env override for local runs, /output on the
     # grading sandbox. Never relative to the current working directory.
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    if output_dir.exists() and not output_dir.is_dir():
+        raise SystemExit(
+            f"MAKEFUN_OUTPUT_DIR {output_dir} exists and is not a directory"
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
     entry_path = output_dir / "entry.txt"
 
